@@ -1,0 +1,30 @@
+{
+    "site_pages":[
+        {
+            "title":"Home",
+            "page":"Home"
+        },
+        {
+            "title":"Intake",
+            "page":"Intake"
+        },
+        {
+            "title":"Personal Goals",
+            "page":"Personal Goals"
+        },
+        {
+            "title":"Profile",
+            "page":"Profile"
+        },
+        {
+            "title":"Sign-Up",
+            "page":"Sign-Up"
+        },
+        {
+            "title":"Resources",
+            "page":"Resources"
+        }
+    ]
+}
+
+
