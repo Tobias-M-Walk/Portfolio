@@ -1,0 +1,37 @@
+<!-- AuthorEditArticlePage.ejs -->
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/main.css"> 
+    <title>This is the title of the webpage!</title>
+    
+</head>
+
+<body>
+    <a href="/"class="top-right-link">Home Page</a>
+    <a href="/users/AuthorHomePage"class="top-left-link">Author Home Page</a>
+    <br>
+    <br>
+    <h1>
+        This is the home page
+    </h1>
+    <form action="/users/edit-article" method="post">
+        <p>Article Heading: </p>
+        <br>
+        <textarea  id="articleTitle" type="textarea" class="small-text-input" name="article_heading" ><%= article.article_heading %></textarea>
+        <br>
+        <p>Article text: </p>
+        <br>
+        <textarea id="articleBody" type ="input"class="large-text-input" name="article_body"><%= article.article_body %>
+        </textarea>
+        <br>
+        <input id= "saveButton" class="normal-button" name="button" value="Save changes to article"type="submit">
+        <input id= "publishButton" class="normal-button" name="button" value="Publish article" type="submit">
+
+    </form>
+</body>
+
+</html>

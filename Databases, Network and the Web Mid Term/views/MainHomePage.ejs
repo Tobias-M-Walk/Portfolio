@@ -1,0 +1,45 @@
+<!-- MainHomePage.ejs -->
+<!doctype html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="/main.css"> 
+    <title>This is the title of the webpage!</title>
+    
+</head>
+
+<body>
+    <a href="/users/AuthorHomePage"class="top-left-link">Auther Home Page</a>
+    <a href="/users/ReaderHomePage"class="top-right-link">Reader Home Page</a>
+    <a href="/users/add-user"class="bottom-right-link">Add user</a>
+    
+    <br>
+    <br>
+    <h1>
+        This is the home page
+    </h1>
+    <h2>Please Enter Your User ID</h2>
+    <form action="/users/set-user" method="post">
+        <p>User id: <input id="user" type="text" name="user_id" /><button type="submit"> Log in </button></p>
+    </form>
+    <p>
+        Please Select the blog you would like to view from the list below.
+    </p>
+    <ul>
+        <% blogs.forEach(function(blogs){ %>
+        <li>
+            Blog Name : <%= blogs.blog_title %>.
+            <br>
+            Author: <%= blogs.blog_author %>. 
+            <br>   
+            <form action="/users/selectblog" method="post">
+                <input id= "loadArticle" name ="blog_id" type="hidden" value= "<%= blogs.blog_id%> ">
+                <button type="submit" class="normal-button">Select Blog</button>
+            </form>
+            <br>
+        </li>
+        <% }) %><br>
+        </ul>
+</body>
+
+</html>

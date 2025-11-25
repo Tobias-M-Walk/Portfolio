@@ -1,0 +1,65 @@
+<!-- AuthorHomePage.ejs -->
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/main.css"> 
+    <title>This is the title of the webpage!</title>
+    
+</head>
+
+<body>
+    <a href="/"class="top-right-link">Home Page</a>
+    <a href="/users/AuthorSettingsPage"class="top-left-link">Settings</a>
+    <br>
+    <br>
+    <h1>
+        This is the Author home page
+        <br>
+        Current Author: <%= user.user_name %>
+    </h1>
+    <p>
+        <ul>
+            <% article.forEach(function(article){ %>
+            <li>
+                Article : <%= article.article_heading %>.
+                <br>
+                Author: <%= article.article_author %>.
+                <br>   
+                Date Created: <%= article.article_date_creadted%>.
+                <br>  
+                Date Edited: <%= article.article_date_last_edited%>.
+                <br> 
+                Date Published: <%= article.article_date_published%>.
+                <br>  
+                Views: <%= article.article_views%>.
+                <br>  
+                Likes: <%= article.article_likes%>.
+                <br>
+                Dislikes: <%= article.article_dislike%>.
+                <br>   
+                <form action="/users/loadarticle" method="post">
+                    <input id= "loadArticle" name ="article_id" type="hidden" value= "<%= article.article_id%> ">
+                    <button type="submit"class="normal-button">Load Article</button>
+                </form>
+                <form action="/users/editarticle" method="post">
+                    <input id= "editArticle" name ="article_id2" type="hidden" value= "<%= article.article_id%> ">
+                    <button type="submit" class="normal-button">Edit Article</button>
+                </form>
+                <form action="/users/deletearticle" method="post">
+                    <input id= "deleteArticle" name ="article_id3" type="hidden" value= "<%= article.article_id%> ">
+                    <button type="submit" class="normal-button">Delete Article</button>
+                </form>
+                <br>
+            </li>
+            <% }) %><br>
+        </ul>
+    </p>
+    <form action="/users/createNewArticle" method="post">
+        <button type="submit" class="normal-button">Create New Draft</button>
+    </form>
+</body>
+
+</html>

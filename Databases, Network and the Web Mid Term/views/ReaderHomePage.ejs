@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="/main.css"> 
+    <title>Reader Home Page!</title>
+</head>
+
+<body>
+    <a href="/"class="top-left-link">Home Page</a>
+    <br>
+    <br>
+
+    <h1>
+        This is the Reader Home Page
+        <br>
+        Current Blog:   <%= blog.blog_title%>.
+        
+    </h1>
+    <p>
+        <ul>
+            <% article.forEach(function(article){ %>
+            <li>
+                Article : <%= article.article_heading %>.
+                <br>
+                Author: <%= article.article_author %>. 
+                <br>   
+                Date: <%= article.article_date_published%>.
+                <br>   
+                View: <%= article.article_views%>.
+                <br>  
+                Likes: <%= article.article_likes%>.
+                <br> 
+                Dislikes: <%= article.article_dislike%>.
+                <br> 
+                <form action="/users/loadarticle" method="post">
+                    <input id= "loadArticle" name ="article_id" type="hidden" value= "<%= article.article_id%> ">
+                    <button type="submit" class="normal-button">Load Article</button>
+                </form>
+                <br>
+            </li>
+            <% }) %><br>
+            </ul>
+    </p>
+</body>
+
+</html>

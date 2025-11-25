@@ -1,0 +1,60 @@
+<!-- AuthorSettingsPage.ejs -->
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/main.css"> 
+    <title>Author Settings page!</title>
+    
+</head>
+
+<body>
+    <a href="/"class="top-right-link">Home Page</a>
+    <a href="/users/AuthorHomePage"class="top-right-link">Auther Home Page</a>
+    <br>
+    <br>
+    <h1>
+        This is the Author Settings page, Please see list of your blogs below
+    </h1>
+    <p>
+        <ul>
+            <% blog.forEach(function(blog){ %>
+            <li>
+                
+                <form action="/users/change-blog-tittle" method="post">
+                    Blog :  <textarea  id="blog_title" type="textarea" class="small-text-input" name="blog_title" ><%= blog.blog_title %></textarea>
+                    <br>
+                    <br>
+                    <input id= "change-blog-tittle" name ="blog_id_title" type="hidden" value= "<%= blog.blog_id %> ">
+                    <button type="submit" class="normal-button">Submit Blog Title</button>
+                </form>
+                <br>
+                <form action="/users/change-blog-author" method="post">
+                    Blog Author :  <textarea  id="blog_author" type="textarea" class="small-text-input" name="blog_author" ><%= blog.blog_author %></textarea>
+                    <br>
+                    <br>
+                    <input id= "blog" name ="blog_id_author" type="hidden" value= "<%= blog.blog_id %> ">
+                    <button type="submit" class="normal-button">Submit Blog Author</button>
+                </form>
+                <form action="/users/select-blog" method="post">
+                    <input id= "selectBlog" name ="blog_id" type="hidden" value= "<%= blog.blog_id %> ">
+                    <button type="submit" class="normal-button">Select Blog</button>
+                </form>
+                <form action="/users/delete-blog" method="post">
+                    <input id= "deleteBlog" name ="blog_id1" type="hidden" value= "<%= blog.blog_id %> ">
+                    <button type="submit" class="normal-button">Delete Blog</button>
+                </form>
+                <br>
+            </li>
+            <br>
+            <% }) %>
+        </ul>
+        <form action="/users/createNewBlog" method="post">
+            <button type="submit" class="normal-button">Create New Blog</button>
+        </form>
+    </p>
+</body>
+
+</html>

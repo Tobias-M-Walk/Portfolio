@@ -1,0 +1,94 @@
+/* Define styles */
+/* public/styles.css */
+.top-right-link {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #333;
+}
+
+.top-right-link:hover {
+    background-color: #e0e0e0;
+}
+.top-left-link {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #333;
+}
+.top-left-link:hover {
+    background-color: #e0e0e0;
+}
+
+
+.bottom-right-link {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #333;
+}
+.bottom-right-link:hover {
+    background-color: #e0e0e0;
+}
+.large-text-input {
+    width: 50vh;
+    height: 50vh;
+    font-size: 10px;
+    padding: 5px;
+    box-sizing: border-box;
+    text-align: left;
+    text-wrap: break-word;
+}
+.small-text-input {
+    width: 50vh;
+    height: 25px;
+    font-size: 10px;
+    padding: 5px;
+    box-sizing: border-box;
+    text-align: left;
+    text-wrap: break-word;
+}
+.normal-button{
+    padding: 10px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #333;
+}
+
+.right-normal-button{
+    right: 250px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #333;
+}
+
+.comment-text-input{
+    width: 25vh;
+    height: 5vh;
+    font-size: 10px;
+    padding: 5px;
+    box-sizing: border-box;
+    text-align: left;
+    text-wrap: break-word;
+}
+

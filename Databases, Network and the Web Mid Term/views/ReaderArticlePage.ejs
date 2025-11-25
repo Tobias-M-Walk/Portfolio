@@ -1,0 +1,65 @@
+<!-- ReaderArticlePage.ejs -->
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/main.css"> 
+    <title><%= article.article_heading %></title>
+    
+</head>
+
+<body>
+    <a href="/"class="top-right-link">Home Page</a>
+    <a href="/users/ReaderHomePage"class="top-left-link">Reader Home Page</a>
+    <br>
+    <br>
+    <h1>
+        <%= article.article_heading %>  Author:<%= article.article_heading %>  
+    </h1>
+    <p><%= article.article_body %></p>
+    <p><strong>Likes: <%= article.article_likes %></strong><strong>  Dislikes: <%= article.article_dislike %></strong></p>
+    <form action="/users/increaseLikes" method="POST">
+        <button type="submit" class="normal-button">Like Post</button>
+    </form>
+    <form action="/users/decreaseLikes" method="POST">
+        <button type="submit" class="normal-button">Dislike Post</button>
+    </form>
+    <form action="/users/post-comment" method="post">
+        <br>
+        <p>Article text: </p>
+        <br>
+        <textarea id="articleComment" type ="input"class="comment-text-input" name="comment_body"></textarea>
+        <br>
+        <input id= "submitComment" class="normal-button" name="button" value="Post"type="submit">
+    </form>
+    <ul>
+        <% comments.forEach(function(comments){ %>
+        <li>
+            <br>
+            User: <%= comments.comment_name%>. 
+            <br>
+            <%= comments.comment_body %>.  
+            <br>
+            <p><strong>Likes: <%= comments.comment_likes %></strong><strong>  Dislikes: <%= comments.comment_dislikes %></strong></p>
+            <br>
+            <form action="/users/delete-comment" method="post">
+                <input id= "deleteComment" name ="comment_id" type="hidden" value= "<%= comments.comment_id%> ">
+                <button type="submit" class="normal-button">Delete comment</button>
+            </form>
+            <form action="/users/increaseCommentLikes" method="POST">
+                <input id= "increaseCommentLikes" name ="comment_id" type="hidden" value= "<%= comments.comment_id%> ">
+                <button type="submit" class="normal-button">Like Post</button>
+            </form>
+            <form action="/users/decreaseCommentLikes" method="POST">
+                <input id= "increaseCommentLikes" name ="comment_id" type="hidden" value= "<%= comments.comment_id%> ">
+                <button type="submit" class="normal-button">Dislike Post</button>
+            </form>
+            <br>
+        </li>
+        <% }) %><br>
+    </ul>
+</body>
+
+</html>
